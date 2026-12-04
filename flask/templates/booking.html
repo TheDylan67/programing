@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Book a Grooming{% endblock %}
+
+{% block content %}
+<h1>Book a Grooming</h1>
+
+{% if errors %}
+    <div class="error-box" role="alert">
+        <h2>Please fix the following:</h2>
+        <ul>
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('booking') }}">
+    <label for="owner">Owner name</label>
+    <input id="owner" name="owner" type="text" value="{{ owner }}" required>
+
+    <label for="pet">Pet name</label>
+    <input id="pet" name="pet" type="text" value="{{ pet }}" required>
+
+    <label for="service">Choose a service</label>
+    <select id="service" name="service" required>
+        <option value="">-- Select a service --</option>
+        {% for item in services %}
+            <option value="{{ item.name }}" {% if service == item.name %}selected{% endif %}>{{ item.name }} ({{ item.price }})</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Send booking</button>
+</form>
+{% endblock %}

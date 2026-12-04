@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Received{% endblock %}
+
+{% block content %}
+<section class="thanks">
+    <h1>Thanks, {{ owner }}!</h1>
+    <p>{{ pet }} is checked in for <strong>{{ service }}</strong>.</p>
+    <a class="button" href="{{ url_for('home', pet=pet) }}">Return home</a>
+</section>
+{% endblock %}
